@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #F5F8FC;
+  --color-obsidian-elevated: rgba(255, 255, 255, 0.74);
+  --color-obsidian-hover: rgba(255, 255, 255, 0.9);
+  --color-hairline: rgba(9, 13, 22, 0.09);
+  --color-hairline-strong: rgba(9, 13, 22, 0.22);
+  --color-warm-paper: #090D16;
+  --color-stone-muted: #4E596F;
+  --color-vermilion: #0077FF;
+  --color-vermilion-hover: #0060D6;
+  --color-emerald-live: #059669;
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #F5F8FC;
+  color: #090D16;
+}
+
+/* Light frosted glassmorphism utilities */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(244, 248, 255, 0.64) 100%
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 20px 50px -20px rgba(9, 13, 22, 0.12);
+}
+
+.glass-panel-soft {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+}
+
+/* Subtle architectural dot grid */
+.editorial-grain {
+  background-image: radial-gradient(rgba(9, 13, 22, 0.055) 1px, transparent 0);
+  background-size: 26px 26px;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
